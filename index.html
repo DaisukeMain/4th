@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy 4th Monthsary 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background: stars & floating hearts (nilalagay ng script.js) -->
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <!-- Confetti layer -->
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main>
+
+    <!-- ===================== EKSENA NI BEAR ===================== -->
+    <section class="stage" id="stage">
+      <h1 class="stage-title">May regalo si Bear para sa’yo</h1>
+
+      <div class="bear-wrap">
+        <svg class="bear" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute na bear na may hawak na regalo">
+          <defs>
+            <radialGradient id="fur" cx="38%" cy="28%" r="85%">
+              <stop offset="0" stop-color="#dba87c"/>
+              <stop offset="1" stop-color="#b9794f"/>
+            </radialGradient>
+            <linearGradient id="giftBox" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b58cf5"/>
+              <stop offset="1" stop-color="#8a55d8"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#ffc2dc" stop-opacity="0"/>
+            </radialGradient>
+            <path id="spark" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z"/>
+          </defs>
+
+          <ellipse class="shadow" cx="150" cy="348" rx="88" ry="10" fill="#12062a" opacity=".35"/>
+
+          <g class="bear-body">
+            <!-- paa -->
+            <ellipse cx="105" cy="328" rx="33" ry="20" fill="url(#fur)"/>
+            <ellipse cx="195" cy="328" rx="33" ry="20" fill="url(#fur)"/>
+            <ellipse cx="105" cy="332" rx="15" ry="9" fill="#f3cfae"/>
+            <ellipse cx="195" cy="332" rx="15" ry="9" fill="#f3cfae"/>
+
+            <!-- katawan -->
+            <ellipse cx="150" cy="262" rx="74" ry="74" fill="url(#fur)"/>
+            <ellipse cx="150" cy="274" rx="47" ry="53" fill="#f4d6b9"/>
+
+            <!-- ulo -->
+            <g class="head">
+              <circle cx="82" cy="84" r="27" fill="url(#fur)"/>
+              <circle cx="218" cy="84" r="27" fill="url(#fur)"/>
+              <circle cx="82" cy="86" r="14" fill="#f2b3a0"/>
+              <circle cx="218" cy="86" r="14" fill="#f2b3a0"/>
+
+              <ellipse cx="150" cy="140" rx="88" ry="76" fill="url(#fur)"/>
+
+              <ellipse cx="150" cy="166" rx="35" ry="27" fill="#f6dcc2"/>
+              <ellipse cx="150" cy="154" rx="12.5" ry="8.5" fill="#4a2b2e"/>
+              <ellipse cx="146" cy="151.5" rx="4" ry="2.2" fill="#fff" opacity=".55"/>
+              <path d="M150 162 V171 M150 171 Q141 180 132 173 M150 171 Q159 180 168 173" stroke="#4a2b2e" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+              <g class="eyes">
+                <circle cx="114" cy="134" r="9.5" fill="#2b1a2e"/>
+                <circle cx="186" cy="134" r="9.5" fill="#2b1a2e"/>
+                <circle cx="117.5" cy="130" r="3.4" fill="#fff"/>
+                <circle cx="189.5" cy="130" r="3.4" fill="#fff"/>
+              </g>
+
+              <ellipse cx="94" cy="160" rx="15" ry="8.5" fill="#ff9db9" opacity=".6"/>
+              <ellipse cx="206" cy="160" rx="15" ry="8.5" fill="#ff9db9" opacity=".6"/>
+
+              <!-- purple ribbon sa ulo -->
+              <g class="head-bow">
+                <path d="M200 66 L172 50 Q166 64 172 80 Z" fill="#b58cf5"/>
+                <path d="M200 66 L228 50 Q234 64 228 80 Z" fill="#b58cf5"/>
+                <circle cx="200" cy="66" r="8" fill="#7a3fc4"/>
+              </g>
+            </g>
+
+            <!-- ilaw sa likod ng regalo -->
+            <circle class="glow" cx="150" cy="276" r="74" fill="url(#glow)" pointer-events="none"/>
+
+            <!-- REGALO (i-click ito) -->
+            <g id="gift" class="gift" role="button" tabindex="0" aria-label="Buksan ang regalo">
+              <rect class="box" x="104" y="248" width="92" height="64" rx="8" fill="url(#giftBox)"/>
+              <rect x="142" y="248" width="16" height="64" fill="#ffd1e6"/>
+              <g class="lid">
+                <rect x="98" y="234" width="104" height="24" rx="8" fill="#c9a3ff"/>
+                <rect x="142" y="234" width="16" height="24" fill="#ffd1e6"/>
+                <ellipse cx="131" cy="226" rx="18" ry="11" transform="rotate(-24 131 226)" fill="#ffd1e6" stroke="#f4a6c9" stroke-width="2"/>
+                <ellipse cx="169" cy="226" rx="18" ry="11" transform="rotate(24 169 226)" fill="#ffd1e6" stroke="#f4a6c9" stroke-width="2"/>
+                <circle cx="150" cy="230" r="7" fill="#f4a6c9"/>
+              </g>
+              <circle cx="122" cy="276" r="4" fill="#fff" opacity=".35"/>
+              <circle cx="176" cy="292" r="3" fill="#fff" opacity=".35"/>
+            </g>
+
+            <!-- mga braso at paw (hawak ang regalo) -->
+            <ellipse cx="92" cy="262" rx="19" ry="40" transform="rotate(-20 92 262)" fill="url(#fur)" pointer-events="none"/>
+            <ellipse cx="208" cy="262" rx="19" ry="40" transform="rotate(20 208 262)" fill="url(#fur)" pointer-events="none"/>
+            <circle cx="108" cy="296" r="14" fill="url(#fur)" pointer-events="none"/>
+            <circle cx="192" cy="296" r="14" fill="url(#fur)" pointer-events="none"/>
+
+            <!-- kislap -->
+            <use class="twinkle t1" href="#spark" x="70" y="226" fill="#fff"/>
+            <use class="twinkle t2" href="#spark" x="236" y="214" fill="#ffd1e6"/>
+            <use class="twinkle t3" href="#spark" x="248" y="290" fill="#fff" transform="scale(.7)" style="transform-origin:248px 290px"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="tap-hint"><span aria-hidden="true">👆</span> Please click the gift</p>
+      <div class="hills" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===================== LETTER ===================== -->
+    <section class="letter-section" id="letterSection" hidden>
+      <article class="letter" id="letter">
+        <div class="seal" aria-hidden="true">♥</div>
+
+        <!--
+          PICTURE NIYO: ilagay ang litrato sa loob ng parehong folder
+          at pangalanan itong "photo.jpg" (o palitan ang src sa baba).
+        -->
+        <figure class="polaroid">
+          <img id="photo" src="camp.jpg" alt="Litrato naming dalawa">
+          <div class="photo-empty" aria-hidden="true">
+            <span>💜</span>
+            <small>Ilagay dito ang picture niyo<br>(photo.jpg)</small>
+          </div>
+          <figcaption>4 months of us 💜</figcaption>
+        </figure>
+
+        <!-- Pwede mong baguhin ang mga salita sa letter na ito -->
+        <div class="letter-body">
+          <p style="--i:0">Mahal kong Babi Wabi,</p>
+          <p style="--i:1"> 4 months na tayo babi ko and still counting.</p>
+          <p style="--i:2">sobrang thankful ako sayo kasi sa loob ng apat na buwan sobrang pasensya mo sakin babi kasi my times na may nagagawa ako kasalanan, na naiinis ka dahil sakin babi ko, pinagsisisihan ko naman lahat ng iyon po. </p>
+          <p style="--i:3">at gagawin ko po yung pinakaaaa best ko as your girfriend. nandito lang po ako palagi susuportahan po kita sa mga gusto mo at palagi po akong proud sayo babi ko. palagi mo pong tandaan na mahal na mahal na mahal kita babi ko. HAPPY 4TH MONTHSARY ulit satin babi ko mwuaaaaa 💜</p>
+          <p class="sign" style="--i:5">— Ang iyong forever, cutiepie</p>
+        </div>
+
+        <!-- Purple bouquet sa pinaka-baba ng letter -->
+        <figure class="bouquet" id="bouquet" aria-label="Bouquet ng purple na bulaklak">
+          <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <g id="bloom">
+                <g fill="currentColor">
+                  <ellipse cx="0" cy="-19" rx="11.5" ry="20"/>
+                  <ellipse cx="0" cy="-19" rx="11.5" ry="20" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-19" rx="11.5" ry="20" transform="rotate(120)"/>
+                  <ellipse cx="0" cy="-19" rx="11.5" ry="20" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-19" rx="11.5" ry="20" transform="rotate(240)"/>
+                  <ellipse cx="0" cy="-19" rx="11.5" ry="20" transform="rotate(300)"/>
+                </g>
+                <g fill="#fff" opacity=".2">
+                  <ellipse cx="0" cy="-22" rx="4.5" ry="12"/>
+                  <ellipse cx="0" cy="-22" rx="4.5" ry="12" transform="rotate(60)"/>
+                  <ellipse cx="0" cy="-22" rx="4.5" ry="12" transform="rotate(120)"/>
+                  <ellipse cx="0" cy="-22" rx="4.5" ry="12" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-22" rx="4.5" ry="12" transform="rotate(240)"/>
+                  <ellipse cx="0" cy="-22" rx="4.5" ry="12" transform="rotate(300)"/>
+                </g>
+                <circle r="8" fill="#ffe28a"/>
+                <circle r="3" fill="#f5b84a"/>
+              </g>
+
+              <g id="rose">
+                <circle r="21" fill="currentColor"/>
+                <circle r="21" fill="#fff" opacity=".08"/>
+                <g fill="none" stroke="#3a1670" stroke-opacity=".38" stroke-width="2" stroke-linecap="round">
+                  <path d="M-11 -2 A11 11 0 0 1 11 -2 A7 7 0 0 1 -3 -2 A3.5 3.5 0 0 1 4 -2"/>
+                  <path d="M-16 6 A17 17 0 0 0 16 6"/>
+                </g>
+              </g>
+
+              <path id="leaf" d="M0 0 C11 -10 11 -30 0 -44 C-11 -30 -11 -10 0 0Z"/>
+
+              <g id="sprig" fill="#a98bef">
+                <ellipse cx="0" cy="0" rx="3.6" ry="5.5"/>
+                <ellipse cx="-4.5" cy="10" rx="3.6" ry="5.5"/>
+                <ellipse cx="4.5" cy="10" rx="3.6" ry="5.5"/>
+                <ellipse cx="-4" cy="21" rx="3.6" ry="5.5"/>
+                <ellipse cx="4.5" cy="22" rx="3.6" ry="5.5"/>
+                <ellipse cx="0" cy="32" rx="3.6" ry="5.5"/>
+              </g>
+            </defs>
+
+            <g class="sway">
+              <!-- stems -->
+              <g class="stems" fill="none" stroke="#4f8f72" stroke-width="4" stroke-linecap="round">
+                <path class="stem" pathLength="1" d="M150 290 C150 200 150 140 150 72"/>
+                <path class="stem" pathLength="1" d="M150 290 C140 225 105 160 92 104"/>
+                <path class="stem" pathLength="1" d="M150 290 C160 225 195 160 208 104"/>
+                <path class="stem" pathLength="1" d="M150 290 C130 245 80 205 62 166"/>
+                <path class="stem" pathLength="1" d="M150 290 C170 245 220 205 238 166"/>
+                <path class="stem" pathLength="1" d="M150 290 C150 235 150 185 150 134"/>
+                <path class="stem" pathLength="1" d="M150 290 C120 235 70 165 44 112"/>
+                <path class="stem" pathLength="1" d="M150 290 C180 235 230 165 256 112"/>
+              </g>
+
+              <!-- dahon -->
+              <g fill="#5aa07c">
+                <use href="#leaf" transform="translate(128 232) rotate(-62)"/>
+                <use href="#leaf" transform="translate(172 232) rotate(62)"/>
+                <use href="#leaf" transform="translate(116 196) rotate(-38) scale(.8)" fill="#6fb38f"/>
+                <use href="#leaf" transform="translate(184 196) rotate(38) scale(.8)" fill="#6fb38f"/>
+              </g>
+
+              <!-- lavender -->
+              <use href="#sprig" transform="translate(44 104) rotate(-20)"/>
+              <use href="#sprig" transform="translate(256 104) rotate(20)"/>
+
+              <!-- mga bulaklak -->
+              <g transform="translate(150 134)"><g class="pop" style="--d:.55s"><use href="#rose" color="#c9a3ff" transform="scale(1.05)"/></g></g>
+              <g transform="translate(62 166)"><g class="pop" style="--d:.45s"><use href="#rose" color="#b890f0" transform="scale(.92)"/></g></g>
+              <g transform="translate(238 166)"><g class="pop" style="--d:.5s"><use href="#bloom" color="#7a3fc4" transform="scale(.88)"/></g></g>
+              <g transform="translate(92 100)"><g class="pop" style="--d:.3s"><use href="#rose" color="#8a4fd0"/></g></g>
+              <g transform="translate(208 100)"><g class="pop" style="--d:.35s"><use href="#bloom" color="#b890f0"/></g></g>
+              <g transform="translate(150 64)"><g class="pop" style="--d:.15s"><use href="#bloom" color="#9b6bdc" transform="scale(1.25)"/></g></g>
+
+              <!-- baby's breath -->
+              <g fill="#fff" opacity=".9">
+                <circle cx="118" cy="56" r="2.6"/><circle cx="184" cy="54" r="2.6"/>
+                <circle cx="124" cy="136" r="2.4"/><circle cx="178" cy="138" r="2.4"/>
+                <circle cx="76" cy="126" r="2.4"/><circle cx="226" cy="128" r="2.4"/>
+                <circle cx="150" cy="22" r="2.6"/><circle cx="30" cy="158" r="2.4"/><circle cx="270" cy="160" r="2.4"/>
+              </g>
+
+              <!-- balot -->
+              <path d="M46 196 L150 232 L254 196 L186 326 Q150 336 114 326 Z" fill="#f9d9ea"/>
+              <path d="M46 196 L150 232 L128 330 L114 326 Z" fill="#fff0f8"/>
+              <path d="M254 196 L150 232 L172 330 L186 326 Z" fill="#f1c0dc"/>
+              <path d="M46 196 L150 232 L254 196" fill="none" stroke="#e9aacd" stroke-width="2" stroke-linejoin="round"/>
+
+              <!-- ribbon -->
+              <path d="M146 246 L124 296 L138 291 L150 254Z" fill="#6f3fb8"/>
+              <path d="M154 246 L176 296 L162 291 L150 254Z" fill="#6f3fb8"/>
+              <ellipse cx="126" cy="240" rx="23" ry="12" transform="rotate(-22 126 240)" fill="#8f5fd6"/>
+              <ellipse cx="174" cy="240" rx="23" ry="12" transform="rotate(22 174 240)" fill="#8f5fd6"/>
+              <circle cx="150" cy="244" r="9" fill="#6f3fb8"/>
+            </g>
+          </svg>
+        </figure>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ===================== POPUP ===================== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
+      <p class="modal-emoji" aria-hidden="true">🐻💜</p>
+      <h2 id="modalTitle">Happy 4th Monthsary<br>my babi wabi hot bear</h2>
+      <button type="button" class="btn" id="openLetter">Basahin ang letter 💌</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
